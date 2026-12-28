@@ -1,0 +1,45 @@
+{
+  "profiles": [
+    {
+      "code": "20К1",
+      "name": "Колонный двутавр 20К1 (СТО АСЧМ 20-93)",
+      "type": "column",
+      "default_layer": "KMD_COLUMNS",
+      "h_mm": 195.0,
+      "b_mm": 200.0,
+      "tw_mm": 7.0,
+      "tf_mm": 10.0,
+      "kg_per_m": 41.3
+    },
+    {
+      "code": "24Б1",
+      "name": "Балка двутавровая 24Б1",
+      "type": "beam",
+      "default_layer": "KMD_BEAMS",
+      "h_mm": 236.0,
+      "b_mm": 120.0,
+      "tw_mm": 5.6,
+      "tf_mm": 8.0,
+      "kg_per_m": 27.5
+    },
+    {
+      "code": "30Ш1",
+      "name": "Широкополочный двутавр 30Ш1",
+      "type": "beam",
+      "default_layer": "KMD_BEAMS",
+      "h_mm": 292.0,
+      "b_mm": 200.0,
+      "tw_mm": 8.0,
+      "tf_mm": 12.0,
+      "kg_per_m": 57.7
+    },
+    {
+      "code": "PL-12",
+      "name": "Лист стальной 12 мм",
+      "type": "plate",
+      "default_layer": "KMD_PLATES",
+      "thickness_mm": 12.0,
+      "kg_per_m2": 94.2
+    }
+  ]
+}

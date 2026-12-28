@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "element_type": "plate",
+  "layer": "KMD_PLATES",
+  "origin": {
+    "x": 1000.0,
+    "y": 2000.0,
+    "z": 0.0
+  },
+  "rotation_deg": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "profile": {
+    "code": "PL-12",
+    "category": "plate",
+    "dimensions_mm": {
+      "h_mm": null,
+      "b_mm": null,
+      "tw_mm": null,
+      "tf_mm": null,
+      "thickness_mm": 12.0
+    }
+  },
+  "geometry": {
+    "length_mm": 400.0,
+    "width_mm": 300.0,
+    "thickness_mm": 12.0,
+    "holes": [
+      {
+        "x_mm": -160.0,
+        "y_mm": -110.0,
+        "diameter_mm": 22.0,
+        "axis": "z"
+      },
+      {
+        "x_mm": 160.0,
+        "y_mm": -110.0,
+        "diameter_mm": 22.0,
+        "axis": "z"
+      },
+      {
+        "x_mm": 160.0,
+        "y_mm": 110.0,
+        "diameter_mm": 22.0,
+        "axis": "z"
+      },
+      {
+        "x_mm": -160.0,
+        "y_mm": 110.0,
+        "diameter_mm": 22.0,
+        "axis": "z"
+      }
+    ]
+  },
+  "xdata": {
+    "reg_app": "KMD_VOICE_MVP",
+    "mark": "ФЛ-1",
+    "material": "С255",
+    "source_prompt": "поставь пластину 12 мм размером 300 на 400 в точке 1000, 2000, 0 с 4 отверстиями диаметром 22 в слое KMD_PLATES, марка ФЛ-1"
+  }
+}

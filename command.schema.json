@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "element_type": "column | beam | plate",
+  "layer": "KMD_COLUMNS",
+  "origin": { "x": 0.0, "y": 0.0, "z": 0.0 },
+  "rotation_deg": { "x": 0.0, "y": 0.0, "z": 0.0 },
+  "profile": {
+    "code": "20К1",
+    "category": "column_i | beam_i | plate",
+    "dimensions_mm": {}
+  },
+  "geometry": {
+    "length_mm": 3000.0,
+    "thickness_mm": 12.0,
+    "width_mm": 200.0,
+    "holes": [
+      {
+        "x_mm": 40.0,
+        "y_mm": 40.0,
+        "diameter_mm": 22.0,
+        "axis": "z"
+      }
+    ]
+  },
+  "xdata": {
+    "reg_app": "KMD_VOICE_MVP",
+    "mark": "К-1",
+    "material": "С255",
+    "source_prompt": "поставь колонну 20К1 высотой 3000 в точке 0, 0, 0"
+  }
+}

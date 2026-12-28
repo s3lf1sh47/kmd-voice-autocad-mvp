@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>KMD Preview</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: sans-serif; overflow: hidden; }
+    #info { position: fixed; top: 12px; left: 12px; background: rgba(0,0,0,0.75); padding: 10px 14px; border-radius: 8px; border: 1px solid #333; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="info"><b>ФЛ-1</b> &middot; plate &middot; PL-12 &middot; 400&times;300&times;12 мм &middot; отверстий: 4</div>
+  <canvas id="c"></canvas>
+  <script>
+    const c = document.getElementById("c");
+    const ctx = c.getContext("2d");
+    const cfg = {
+      etype: "plate",
+      L: 400.0, W: 300.0, T: 12.0,
+      H: 240.0, B: 300.0, TF: 10.0, TW: 7.0,
+      holes: [{"x_mm": -160.0, "y_mm": -110.0, "diameter_mm": 22.0, "axis": "z"}, {"x_mm": 160.0, "y_mm": -110.0, "diameter_mm": 22.0, "axis": "z"}, {"x_mm": 160.0, "y_mm": 110.0, "diameter_mm": 22.0, "axis": "z"}, {"x_mm": -160.0, "y_mm": 110.0, "diameter_mm": 22.0, "axis": "z"}]
+    };
+    let ang = 0.7;
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      c.width = Math.floor(window.innerWidth * dpr);
+      c.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function proj(x, y, z, scale) {
+      const rx = x * Math.cos(ang) - y * Math.sin(ang);
+      const ry = x * Math.sin(ang) + y * Math.cos(ang);
+      return [window.innerWidth / 2 + rx * scale, window.innerHeight / 2 - (ry * 0.55 + z * 1.1) * scale];
+    }
+
+    function drawBox(x0, x1, y0, y1, z0, z1, scale, color) {
+      const pts = [
+        [x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+        [x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]
+      ].map(p => proj(p[0], p[1], p[2], scale));
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      for (const [a, b] of edges) {
+        ctx.beginPath(); ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]); ctx.stroke();
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      const maxDim = cfg.etype === "plate" ? Math.max(cfg.L, cfg.W) : Math.max(cfg.L, cfg.H, cfg.B);
+      const scale = Math.min(window.innerWidth, window.innerHeight) / (maxDim * 1.8);
+
+      if (cfg.etype === "plate") {
+        drawBox(-cfg.L/2, cfg.L/2, -cfg.W/2, cfg.W/2, 0, cfg.T, scale, "#4ea8de");
+        ctx.strokeStyle = "#f59e0b";
+        for (const h of cfg.holes) {
+          const [hx, hy] = proj(h.x_mm, h.y_mm, cfg.T, scale);
+          ctx.beginPath(); ctx.arc(hx, hy, Math.max(4, (h.diameter_mm / 2) * scale), 0, Math.PI * 2); ctx.stroke();
+        }
+      } else if (cfg.etype === "column") {
+        drawBox(-cfg.B/2, cfg.B/2, -cfg.H/2, -cfg.H/2 + cfg.TF, 0, cfg.L, scale, "#4ea8de");
+        drawBox(-cfg.B/2, cfg.B/2, cfg.H/2 - cfg.TF, cfg.H/2, 0, cfg.L, scale, "#4ea8de");
+        drawBox(-cfg.TW/2, cfg.TW/2, -cfg.H/2 + cfg.TF, cfg.H/2 - cfg.TF, 0, cfg.L, scale, "#90e0ef");
+      } else {
+        drawBox(0, cfg.L, -cfg.B/2, cfg.B/2, 0, cfg.TF, scale, "#4ea8de");
+        drawBox(0, cfg.L, -cfg.B/2, cfg.B/2, cfg.H - cfg.TF, cfg.H, scale, "#4ea8de");
+        drawBox(0, cfg.L, -cfg.TW/2, cfg.TW/2, cfg.TF, cfg.H - cfg.TF, scale, "#90e0ef");
+      }
+
+      ang += 0.01;
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
