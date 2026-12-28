@@ -1,6 +1,7 @@
 ﻿# KMD Voice MVP (Portfolio Prototype)
 
 Прототип связки **команда → AI-парсинг по сортаменту → JSON → 3D-превью / AutoCAD .NET API**.
+<img width="1912" height="831" alt="{18631782-5853-4A85-A3D4-3D01A3D4EF98}" src="https://github.com/user-attachments/assets/df2138d9-f5d5-4058-9436-f2dfcf5b4574" />
 
 ## Архитектура
 1. **Контракт и сортамент:** `command.schema.json`, `sortament.json` (профили `20К1`, `24Б1`, `30Ш1`, `PL-12`).
