@@ -1,3 +1,4 @@
+from hole_guard import validate_and_clamp_holes
 ﻿import json
 import os
 from pathlib import Path
